@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Furniture Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="home.html">Furniture Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-product.html">Add Product</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <div class="container furniture-section">
+        <h2 class="text-center mb-4">Our Products</h2>
+        <div class="row" id="productsContainer"></div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Products Page JavaScript -->
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem("isLoggedIn")) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Access Denied',
+                text: 'Please log in to access this page!',
+                confirmButtonColor: '#795548',
+                allowOutsideClick: false
+            }).then(() => {
+                window.location.href = "login.html";
+            });
+        }
+
+        // Get products from localStorage or initialize with default
+        let products = JSON.parse(localStorage.getItem("products")) || [
+            {
+                id: 1,
+                name: "Modern Sofa",
+                price: 599.99,
+                image: "images/sofa.jpeg"
+            },
+            {
+                id: 2,
+                name: "Wooden Dining Table",
+                price: 349.99,
+                image: "images/Wooden Dining Table.avif"
+            },
+            {
+                id: 3,
+                name: "Elegant Chair",
+                price: 149.99,
+                image: "images/Tub Chair.webp"
+            },
+            {
+                id: 4,
+                name: "Luxury Bed",
+                price: 799.99,
+                image: "images/bed.webp"
+            }
+        ];
+
+        // Function to render products
+        function renderProducts() {
+            const productsContainer = document.getElementById("productsContainer");
+            if (!productsContainer) {
+                console.error("Error: productsContainer not found!");
+                return;
+            }
+            productsContainer.innerHTML = ""; 
+
+            if (products.length === 0) {
+                productsContainer.innerHTML = `
+                    <div class="col-12 text-center">
+                        <p class="text-muted">No products available.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            products.forEach(product => {
+                // Validate product data
+                if (!product.id || !product.name || !product.price || !product.image) {
+                    console.warn(`Invalid product data: ${JSON.stringify(product)}`);
+                    return;
+                }
+
+                // Create card element
+                const card = document.createElement("div");
+                card.className = "col-md-3 mb-4";
+
+                card.innerHTML = `
+                    <div class="card">
+                        <img src="${product.image}" class="card-img-top" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">$${product.price.toFixed(2)}</p>
+                            <button class="btn btn-primary add-to-cart" data-id="${product.id}">Add to Cart</button>
+                            <button class="btn btn-secondary remove-product" data-id="${product.id}">Remove</button>
+                        </div>
+                    </div>
+                `;
+
+                productsContainer.appendChild(card);
+            });
+
+            // Add event listeners for Remove buttons
+            document.querySelectorAll(".remove-product").forEach(button => {
+                button.addEventListener("click", function () {
+                    const productId = parseInt(this.getAttribute("data-id"));
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Confirm Deletion',
+                        text: 'Are you sure you want to remove this product?',
+                        showCancelButton: true,
+                        confirmButtonColor: '#795548',
+                        cancelButtonColor: '#4E342E',
+                        confirmButtonText: 'Yes, remove it!',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Remove product from array
+                            products = products.filter(p => p.id !== productId);
+                            // Update localStorage
+                            localStorage.setItem("products", JSON.stringify(products));
+                            renderProducts(); // Re-render products
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Removed',
+                                text: 'Product has been removed successfully!',
+                                confirmButtonColor: '#795548',
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        }
+                    });
+                });
+            });
+
+            // Add event listeners for Add to Cart buttons
+            document.querySelectorAll(".add-to-cart").forEach(button => {
+                button.addEventListener("click", function () {
+                    const productId = parseInt(this.getAttribute("data-id"));
+                    const product = products.find(p => p.id === productId);
+                    if (product) {
+                        // Get or initialize cart from localStorage
+                        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                        // Add product to cart
+                        cart.push(product);
+                        // Save cart back to localStorage
+                        localStorage.setItem("cart", JSON.stringify(cart));
+                        // Show success message
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Added to Cart',
+                            text:` ${product.name} has been added to your cart!`,
+                            confirmButtonColor: '#795548',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Product not found!',
+                            confirmButtonColor: '#795548'
+                        });
+                    }
+                });
+            });
+        }
+
+        
+        renderProducts();
+
+        // Logout functionality
+        document.getElementById("logout").addEventListener("click", function (e) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'success',
+                title: 'Logged Out',
+                text: 'You have been logged out successfully!',
+                confirmButtonColor: '#795548',
+                timer: 1500,
+                showConfirmButton: false
+            }).then(() => {
+                localStorage.removeItem("isLoggedIn");
+                window.location.href = "login.html";
+            });
+        });
+    </script>
+</body>
+</html>

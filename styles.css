@@ -1,0 +1,267 @@
+/* General Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #FAF0E6;
+    color: #5D4037; 
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Background Image for Login Page */
+body.login-bg {
+    background-image: url('images/Laurent 2-Piece Wedge Chaise Sectional (111_5_).jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.login-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(245, 245, 220, 0.7); /* Beige overlay with opacity */
+    z-index: -1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: #4E342E; 
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Links */
+a {
+    color: #795548; 
+    text-decoration: none;
+}
+
+a:hover {
+    color: #4E342E; 
+}
+
+/* Navbar */
+.navbar {
+    background-color: #795548; 
+    padding: 15px 0;
+}
+
+.navbar-brand, .nav-link {
+    color: #F5F5DC !important;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link {
+    margin: 0 15px;
+}
+
+.nav-link:hover {
+    color: #FFFFFF !important; 
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #FFFFFF; 
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Add Product Section (specific to add-product.html) */
+.add-product-section {
+    background-image: url('images/82693c32-c3dd-49e1-a758-051b095b3265.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 50px 0;
+    min-height: 100vh;
+}
+
+/* Furniture Section (used in products.html, cart.html, etc.) */
+.furniture-section {
+    padding: 50px 0;
+}
+
+/* Form Container */
+.login-form-container {
+    background: rgba(245, 245, 220, 0.9);
+    border: 2px solid #4E342E;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #795548; 
+    border-color: #795548;
+    color: #F5F5DC; 
+}
+
+.btn-primary:hover {
+    background-color: #4E342E; 
+    border-color: #4E342E;
+}
+
+.btn-secondary {
+    background-color: #F5F5DC; 
+    border-color: #F5F5DC;
+    color: #795548; 
+}
+
+.btn-secondary:hover {
+    background-color: #FAF0E6;
+    border-color: #FAF0E6;
+}
+
+/* Card Styles */
+.card {
+    border: 2px solid #4E342E;
+    background: #F5F5DC;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05); 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); 
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #4E342E;
+}
+
+.card-text {
+    color: #795548;
+}
+
+/* Forms */
+.form-control {
+    border-color: #795548; 
+}
+
+.form-control:focus {
+    border-color: #4E342E; 
+    box-shadow: 0 0 0 0.25rem rgba(78, 52, 46, 0.25);
+}
+
+/* Login Form Container */
+.login-form-container {
+    background-color: rgba(245, 245, 220, 0.9); 
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Slider (Swiper) Custom Styles */
+.swiper-container {
+    width: 100%;
+    height: 400px;
+    margin: 20px auto;
+}
+
+.swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #795548; 
+    border-radius: 5px;
+}
+
+.swiper-button-next, .swiper-button-prev {
+    color: #F5F5DC; 
+}
+
+.swiper-pagination-bullet {
+    background: #795548; 
+}
+
+.swiper-pagination-bullet-active {
+    background: #4E342E; 
+}
+
+/* About Page Image */
+.about-img {
+    max-height: 400px;
+    object-fit: cover;
+    border: 2px solid #795548; 
+    border-radius: 5px;
+}
+
+/* Footer */
+.footer {
+    background-color: #795548; 
+    color: #F5F5DC; 
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer a {
+    color: #FAF0E6;
+}
+
+.footer a:hover {
+    color: #F5F5DC;
+}
+
+/* Alerts and Messages */
+.alert {
+    background-color: #FAF0E6;
+    border-color: #795548;
+    color: #5D4037;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar-nav {
+        text-align: center;
+    }
+    
+    .card {
+        margin: 10px;
+    }
+    
+    .swiper-container {
+        height: 300px;
+    }
+    
+    .about-img {
+        max-height: 300px;
+        margin-top: 20px;
+    }
+}
+
+/* Custom Classes for Furniture Theme */
+.furniture-hero {
+    background-color: transparent; 
+    color: #F5F5DC;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.furniture-section {
+    padding: 40px 0;
+}
+
+.furniture-product-img {
+    border: 2px solid #795548;
+    border-radius: 5px;
+}
